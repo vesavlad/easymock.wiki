@@ -1,1 +1,1 @@
-Welcome to the easymock wiki!
+EasyMock is a versatile solution to mock methods for easy testability of code. What is does? It tricks the CPU to call instead of the original function the mocked one whenever a call is made.
