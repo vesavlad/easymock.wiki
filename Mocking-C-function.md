@@ -5,14 +5,14 @@
 #include "gtest/gtest.h"
 #include "easymock.h"
 
-
-string cfunc() {
+std::string cfunc() {
     return "Non mocked.";
 }
 
-TEST_F(Test, CFUNC_MOCKER) {
-    EXPECT_CALL(*CREATE_MOCKER(&cfunc), MOCK_FUNCTION()).Times(Exactly(1)).WillOnce(Return("Hello world."));
+TEST(test, CFUNC_MOCKER) {
+    EXPECT_CALL(*CREATE_MOCKER(&cfunc), MOCK_FUNCTION())
+               .Times(::testing::Exactly(1))
+               .WillOnce(::testing::Return("Hello world."));
     EXPECT_EQ("Hello world.", cfunc());
 }
-
 ```
